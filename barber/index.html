@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بوت حجز مواعيد لمحل حلاقة</title>
+<meta name="description" content="بوت محادثة تجريبي لمحل حلاقة رجالي بيحجز مواعيد باللهجة الأردنية. بيفهم جملة كاملة زي بدي شعر ودقن بكرا الساعة ٥ عند سامر، وبيشيك على المواعيد الفاضية لكل حلاق، وبيقترح أقرب وقت لو الموعد محجوز، وبيحفظ الحجز وبيلغيه. كله شغال داخل المتصفح بدون خدمات مدفوعة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a relaxed neighbourhood barber who answers fast in Jordanian dialect.
+   IDEA: the shop's booking chat, next to the week's chair schedule.
+   PICTURE: the live chat, large, with the free slots shown as tappable chips.
+   COLOUR and TYPE: charcoal and brass, with a red-white pole stripe; Aref Ruqaa for the name, Readex Pro for text.
+   LAYOUT: chat in the main column, a narrow side card; stacks on phones. */
+:root{color-scheme:light dark;
+--bg:light-dark(#1d2226,#101315);--ink:light-dark(#1d2226,#eef0ef);
+--paper:light-dark(#f6f3ec,#1a1f22);--paper2:light-dark(#ebe5d8,#242a2e);
+--me:light-dark(#e9d6a7,#4b3d17);--bot:light-dark(#ffffff,#262d31);
+--acc:#c9a24a;--red:#b3261e;--muted:light-dark(#5f625f,#b3b8b5);--line:light-dark(#dcd3c1,#353d42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Readex Pro",Tahoma,sans-serif;overflow-x:clip}
+.pole{height:10px;background:repeating-linear-gradient(-45deg,var(--red) 0 14px,#fff 14px 28px,#1f4e8c 28px 42px,#fff 42px 56px)}
+.band{padding:clamp(20px,3.5vw,48px) max(4vw,14px)}
+header{color:#f4efe2;max-width:1180px;margin:0 auto 18px}
+h1{font:700 clamp(30px,5vw,48px)/1.2 "Aref Ruqaa","Readex Pro",serif;margin:0 0 4px;color:var(--acc);text-wrap:balance}
+header p{margin:0;opacity:.9;max-width:64ch}
+.wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+.chat{background:var(--paper);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;height:min(78vh,680px);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.top{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--paper2);border-bottom:1px solid var(--line)}
+.av{width:42px;height:42px;border-radius:50%;background:var(--bg);display:grid;place-items:center;flex:none}
+.top b{display:block;font-weight:600}.top small{color:var(--muted)}
+.log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px;scroll-behavior:smooth}
+.m{max-width:84%;padding:9px 13px;border-radius:16px;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.08);animation:in .18s ease-out}
+.m.b{background:var(--bot);align-self:flex-start;border-start-start-radius:4px}
+.m.u{background:var(--me);align-self:flex-end;border-start-end-radius:4px}
+.m .t{display:block;font-size:13px;color:var(--muted);text-align:end;margin-top:2px}
+.typing{align-self:flex-start;color:var(--muted);font-size:14px;padding:4px 8px}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){.m{animation:none}.log{scroll-behavior:auto}}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 12px;border-top:1px solid var(--line);background:var(--paper)}
+.chip{flex:none;border:1px solid var(--acc);background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;font:inherit;font-size:15px;cursor:pointer}
+.chip:hover{background:var(--acc);color:#1d2226}
+form{display:flex;gap:8px;padding:10px 12px;background:var(--paper2)}
+input{flex:1;font:inherit;font-size:16px;padding:11px 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+button.send{min-width:48px;min-height:46px;border:0;border-radius:999px;background:var(--acc);color:#1d2226;font:inherit;font-weight:700;padding:0 18px;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+aside{background:var(--paper);border-radius:18px;padding:18px}
+aside h2{font-size:19px;margin:0 0 8px}
+aside ul{margin:0 0 14px;padding-inline-start:18px}aside li{margin:4px 0}
+aside button{all:unset;cursor:pointer;color:var(--ink);text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:4px}
+.note{font-size:13px;color:var(--muted)}
+.copy{margin-top:6px;border:0;border-radius:10px;background:var(--acc);color:#1d2226;font:inherit;font-size:14px;padding:6px 12px;cursor:pointer;min-height:36px}
+@media(max-width:820px){.wrap{grid-template-columns:minmax(0,1fr)}.chat{height:72vh}}
+</style>
+</head>
+<body>
+<div class="pole" aria-hidden="true"></div>
+<div class="band">
+<header>
+<h1>صالون الأصيل · حجز المواعيد</h1>
+<p>بوت بيحجز مواعيد الحلاقة بالعربي وباللهجة، بيعرف مين من الحلاقين فاضي وإيمتى، وبيقترح أقرب وقت لو موعدك محجوز. جرّب احكيله زي ما بتحكي مع الحلاق على واتساب.</p>
+</header>
+<div class="wrap">
+<section class="chat" aria-label="المحادثة">
+<div class="top">
+<div class="av" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c9a24a" stroke-width="1.8" stroke-linecap="round"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.2 16 20 4M15.8 16 4 4"/></svg></div>
+<div><b>صالون الأصيل</b><small>متصل الآن · بيرد فوراً</small></div>
+</div>
+<div class="log" id="log" role="log" aria-live="polite"></div>
+<div class="chips" id="chips"></div>
+<form id="f" autocomplete="off">
+<input id="q" placeholder="اكتب رسالتك… مثلاً: بدي شعر ودقن بكرا الساعة ٥" aria-label="رسالتك">
+<button class="send" type="submit">إرسال</button>
+</form>
+</section>
+<aside>
+<h2>جرّب تسأل</h2>
+<ul id="tries"></ul>
+<h2>شو بيعمل البوت</h2>
+<ul>
+<li>بيفهم جملة كاملة: الخدمة واليوم والساعة والحلاق مرة وحدة.</li>
+<li>بيشيك على المواعيد الفاضية لكل حلاق، وبيقترح أقرب وقت لو المحجوز.</li>
+<li>بيحفظ حجزك برقم، وبتقدر تشوفه أو تلغيه.</li>
+<li>بيجاوب عن الأسعار والدوام والموقع وأقرب دور.</li>
+</ul>
+<p class="note">محل تجريبي: الأسماء والأسعار والعنوان للعرض فقط، وبعض المواعيد محجوزة عشوائياً عشان تبيّن الفكرة. البوت شغال بالكامل داخل المتصفح بدون أي خدمة مدفوعة، والحجوزات بتنحفظ على جهازك بس.</p>
+</aside>
+</div>
+</div>
+<script>
+{
+const R={name:"صالون الأصيل",area:"إربد، شارع الجامعة، قرب الدوّار الأول (عنوان تجريبي)",pay:"كاش أو كليك",open:10*60,close:22*60,friOpen:14*60};
+const SVC=[
+{id:"hair",n:"حلاقة شعر",p:4,d:30,k:["شعر","حلاقه","قص","قصه"]},
+{id:"beard",n:"تحديد دقن",p:2,d:30,k:["دقن","ذقن","لحيه","سكسوكه"]},
+{id:"combo",n:"شعر ودقن",p:5,d:30,k:[]},
+{id:"kids",n:"حلاقة أطفال",p:3,d:30,k:["طفل","اطفال","ولد","ابني","صغير"]},
+{id:"dye",n:"صبغة",p:8,d:60,k:["صبغه","صبغ","لون"]},
+{id:"skin",n:"تنظيف بشرة",p:6,d:60,k:["بشره","تنظيف","ماسك"]},
+{id:"groom",n:"باكج عريس",p:20,d:60,k:["عريس","عرس","باكج","زفاف"]}];
+const BARB=[{id:"k",n:"أبو خالد",k:["ابو خالد","خالد"]},{id:"s",n:"سامر",k:["سامر"]},{id:"y",n:"يزن",k:["يزن"]}];
+const DAYN=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+const NUMW={"واحده":1,"وحده":1,"ثنتين":2,"ثنين":2,"تنتين":2,"ثلاث":3,"ثلاثه":3,"تلاته":3,"اربعه":4,"اربع":4,"خمسه":5,"خمس":5,"سته":6,"ست":6,"سبعه":7,"سبع":7,"ثمانيه":8,"تمانيه":8,"تسعه":9,"تسع":9,"عشره":10,"عشر":10,"احدعش":11,"اطنعش":12,"اتناعش":12};
+const I={
+greet:["مرحبا","مرحبه","هلا","هاي","السلام","سلام","صباح","مسا الخير","كيفك","اهلين","اهلا"],
+book:["احجز","حجز","موعد","دور","بدي","فاضي","بقدر اجي","بدي اجي"],
+price:["سعر","اسعار","قديش","بقديش","بكم","كم حق","تكلفه"],
+hours:["دوام","بتفتحو","بتسكرو","مفتوحين","فاتحين","مسكرين","ساعات"],
+loc:["وين","موقع","عنوان","مكانكم","لوكيشن"],
+pay:["دفع","كاش","كليك","فيزا","بطاقه"],
+wait:["زحمه","مزحوم","اقرب","هلا فاضي","هسا فاضي","هلأ فاضي","انتظار"],
+mine:["مواعيدي","حجزي","حجوزاتي","شو حاجز"],
+cancel:["الغي","الغاء","كنسل","امسح"],
+svcs:["خدمات","شو بتعملو","شو عندكم","الخدمات"],
+barbers:["حلاقين","الحلاقين","مين بيحلق","مين موجود"],
+thanks:["شكرا","يسلمو","مشكور","تسلم","يعطيك العافيه"],
+yes:["اكد","تاكيد","تمام","اه","اكيد","موافق","يلا","ماشي","زابط"],
+any:["اي حلاق","اي واحد","مش فارقه","ما بفرق","اي حدا","الي فاضي","اول واحد فاضي"]};
+const norm=s=>s.toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[؟?!،,.]/g," ").replace(/\s+/g," ").trim();
+const has=(t,list)=>list.some(w=>(" "+t+" ").includes(" "+norm(w))||t.includes(norm(w))&&norm(w).length>3);
+const money=v=>v===2?"دينارين":v.toLocaleString("ar-JO")+(v>2&&v<11?" دنانير":" دينار");
+const ar=n=>n.toLocaleString("ar-JO",{useGrouping:false});
+function fmt(m){const h=Math.floor(m/60),mi=m%60;const h12=h%12||12;const part=h<12?"الصبح":h<15?"الظهر":h<18?"العصر":"المسا";return ar(h12)+":"+(mi?ar(mi):"٠٠")+" "+part}
+function dayDate(o){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+o);return d}
+function dayLabel(o){return o===0?"اليوم":o===1?"بكرا":DAYN[dayDate(o).getDay()]}
+function dayFull(o){const d=dayDate(o);return dayLabel(o)+" "+ar(d.getDate())+"/"+ar(d.getMonth()+1)}
+function openFrom(o){return dayDate(o).getDay()===5?R.friOpen:R.open}
+function nowMin(){const d=new Date();return d.getHours()*60+d.getMinutes()}
+const KEY="asil-bookings";
+let saved=[];try{saved=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){saved=[]}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}}
+function dateKey(o){const d=dayDate(o);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function seedBusy(o,b,m){const s=dateKey(o)+b+m;let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))%997;return h%10<3}
+function busy(o,b,m){return seedBusy(o,b,m)||saved.some(x=>x.date===dateKey(o)&&x.b===b&&m<x.m+x.d&&x.m<m+30)}
+function free(o,b,m,d){if(m<openFrom(o)||m+d>R.close)return false;if(o===0&&m<=nowMin()+10)return false;for(let x=m;x<m+d;x+=30)if(busy(o,b,x))return false;return true}
+function slots(o,b,d){const out=[];for(let m=openFrom(o);m+d<=R.close;m+=30){const bs=b?[b]:BARB.map(x=>x.id);const ok=bs.find(x=>free(o,x,m,d));if(ok)out.push({m,b:ok})}return out}
+let st=null,data={};
+const log=document.getElementById("log"),chips=document.getElementById("chips"),q=document.getElementById("q");
+function stamp(){return new Date().toLocaleTimeString("ar-JO",{hour:"numeric",minute:"2-digit"})}
+function add(who,text,extra){const m=document.createElement("div");m.className="m "+who;m.textContent=text;if(extra)m.appendChild(extra);const t=document.createElement("span");t.className="t";t.textContent=stamp();m.appendChild(t);log.appendChild(m);log.scrollTop=log.scrollHeight}
+function setChips(arr){chips.innerHTML="";arr.forEach(c=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=c;b.onclick=()=>send(c);chips.appendChild(b)})}
+const MAIN=["بدي أحجز","الأسعار","أقرب دور","الدوام","الموقع","مواعيدي"];
+function bot(text,ch,extra){const ty=document.createElement("div");ty.className="typing";ty.textContent="بيكتب…";log.appendChild(ty);log.scrollTop=log.scrollHeight;setTimeout(()=>{ty.remove();add("b",text,extra);setChips(ch||MAIN)},350+Math.min(text.length*5,600))}
+function findSvc(t){const hair=SVC[0].k.some(k=>t.includes(norm(k))),beard=SVC[1].k.some(k=>t.includes(norm(k)));if(hair&&beard)return SVC[2];for(const s of SVC.slice(3))if(s.k.some(k=>t.includes(norm(k))))return s;if(hair)return SVC[0];if(beard)return SVC[1];return null}
+function findBarber(t){if(has(t,I.any))return "any";for(const b of BARB)if(b.k.some(k=>t.includes(norm(k))))return b.id;return null}
+function findDay(t){if(t.includes("بعد بكرا")||t.includes("بعد بكره"))return 2;if(/(^| )(بكرا|بكره|غدا|بكير بكرا)( |$)/.test(t))return 1;if(/(^| )(اليوم|هسا|هلق|هلا فاضي|الليله)( |$)/.test(t))return 0;for(let o=0;o<7;o++){if(t.includes(norm(DAYN[dayDate(o).getDay()])))return o}return null}
+function findTime(t,force){let h=null,mi=0;const m=t.match(/(\d{1,2})(?:[:.](\d{2}))?/);if(m){h=+m[1];mi=m[2]?+m[2]:0}else{for(const w in NUMW){if(new RegExp("(^| )(الساعه )?"+w+"( |$)").test(t)&&(force||t.includes("الساعه"))){h=NUMW[w];break}}}
+if(h===null)return null;if(!m&&!force&&!t.includes("الساعه"))return null;if(m&&!force&&!t.includes("الساعه")&&!/(صبح|ظهر|عصر|مسا|ليل|المغرب|العصر)/.test(t)&&!data.svc&&!findSvc(t))return null;
+if(t.includes("ونص")||t.includes("و نص"))mi=30;if(t.includes("وربع"))mi=15;if(t.includes("الا ربع"))h-=1,mi=45;
+if(h<0||h>23||mi>59)return null;
+if(/صبح|صباح/.test(t)){if(h===12)h=0}else if(/ظهر/.test(t)){if(h<=4)h+=12}else if(/(عصر|مسا|ليل|المغرب)/.test(t)){if(h<12)h+=12}else if(h<=9)h+=12;
+return Math.round((h*60+mi)/30)*30}
+function why(o,m,d,w,bb){if(m<openFrom(o))return "المحل بيفتح "+dayLabel(o)+" الساعة "+fmt(openFrom(o))+"، فـ "+w+" بكير شوي.";if(m+d>R.close)return "المحل بيسكّر الساعة "+fmt(R.close)+"، و"+(d>30?"هاي الخدمة بدها ساعة، ":"")+w+" ما بيلحق.";if(o===0&&m<=nowMin()+10)return "الساعة "+w+" فاتت اليوم.";return "الساعة "+w+" محجوزة"+(bb?" عند "+bName(bb):"")+" 😕"}
+const bName=id=>BARB.find(x=>x.id===id).n;
+function summary(){return "• الخدمة: "+data.svc.n+" ("+money(data.svc.p)+")\n• اليوم: "+dayFull(data.day)+"\n• الساعة: "+fmt(data.time)+"\n• الحلاق: "+bName(data.b)}
+function timeChips(list){return list.slice(0,8).map(x=>fmt(x.m))}
+function next(){
+if(!data.svc)return bot("أكيد! شو الخدمة اللي بدك إياها؟",SVC.map(s=>s.n));
+if(data.day==null)return bot(data.svc.n+"، تمام. أي يوم؟",[0,1,2,3,4].map(dayLabel));
+if(data.barber==null&&data.time!=null)data.barber="any";
+if(data.barber==null)return bot("عند مين حابب؟",["أي حلاق فاضي"].concat(BARB.map(b=>b.n)));
+const bb=data.barber==="any"?null:data.barber;
+if(data.time==null){let l=slots(data.day,bb,data.svc.d);if(!l.length){let o=data.day+1;while(o<7&&!slots(o,bb,data.svc.d).length)o++;return bot("للأسف "+dayLabel(data.day)+" مليان"+(bb?" عند "+bName(bb):"")+". أقرب يوم فيه مواعيد: "+dayFull(o)+".",[dayLabel(o),"يوم ثاني"].concat(bb?["أي حلاق فاضي"]:[]))}
+return bot("المواعيد الفاضية لـ "+data.svc.n+"، "+dayFull(data.day)+(bb?" عند "+bName(bb):"")+":\nاختار ساعة أو اكتبها.",timeChips(l))}
+if(!data.b){const bs=bb?[bb]:BARB.map(x=>x.id);const ok=bs.find(x=>free(data.day,x,data.time,data.svc.d));
+if(!ok){const l=slots(data.day,bb,data.svc.d);const near=l.sort((a,b)=>Math.abs(a.m-data.time)-Math.abs(b.m-data.time)).slice(0,4).sort((a,b)=>a.m-b.m);const want=fmt(data.time),wantM=data.time;data.time=null;
+if(!near.length)return bot("الساعة "+want+" مش متاحة، و"+dayLabel(data.day)+" مليان. جرّب يوم ثاني.",[1,2,3].map(dayLabel));
+return bot(why(data.day,wantM,data.svc.d,want,bb)+"\nأقرب مواعيد فاضية:",near.map(x=>fmt(x.m)).concat(bb?["أي حلاق فاضي"]:[]))}data.b=ok}
+if(!data.name){st="name";return bot("في موعد ✓\n"+summary()+"\n\nعلى أي اسم الحجز؟",[])}
+st="confirm";return bot("راجع الحجز:\n"+summary()+"\n• الاسم: "+data.name+"\n\nأأكّد؟",["أكّد الحجز","غيّر الوقت","الغي"])}
+function copyBtn(text){const b=document.createElement("button");b.className="copy";b.type="button";b.textContent="انسخ رسالة الحجز";b.onclick=()=>{navigator.clipboard.writeText(text).then(()=>{b.textContent="انسخت ✓"}).catch(()=>{b.textContent="ما زبط النسخ، انسخها يدوي"})};const w=document.createElement("div");w.appendChild(b);return w}
+function myList(){const up=saved.filter(x=>x.ts>=dayDate(0).getTime());return up}
+function absorb(t,force){const s=findSvc(t);if(s)data.svc=s;const d=findDay(t);if(d!=null){if(d!==data.day){data.b=null}data.day=d}const b=findBarber(t);if(b){data.barber=b;data.b=null}const tm=findTime(t,force);if(tm!=null){data.time=tm;data.b=null;if(data.day==null){data.day=(tm>nowMin()+10&&tm+30<=R.close)?0:1}}return {s,d,b,tm}}
+function reply(raw){const t=norm(raw);
+if(st==="name"){if(has(t,I.cancel)){st=null;data={};return bot("ولا يهمك، لغيت الحجز. أي إشي ثاني؟")}data.name=raw.trim().slice(0,40);st=null;return next()}
+if(st==="confirm"){if(t.includes("غير الوقت")||t.includes("غير الساعه")){data.time=null;data.b=null;st=null;return next()}
+if(has(t,I.cancel)){st=null;data={};return bot("تمام، ما حجزت إشي. بدك موعد ثاني؟")}
+if(has(t,I.yes)){st=null;const code=Math.floor(100+Math.random()*900);const bk={code,date:dateKey(data.day),ts:dayDate(data.day).getTime(),m:data.time,d:data.svc.d,b:data.b,svc:data.svc.n,p:data.svc.p,name:data.name,label:dayFull(data.day)};saved.push(bk);persist();
+const msg="حجز جديد #"+ar(code)+"\nالاسم: "+bk.name+"\nالخدمة: "+bk.svc+" ("+money(bk.p)+")\nاليوم: "+bk.label+"\nالساعة: "+fmt(bk.m)+"\nالحلاق: "+bName(bk.b);data={};
+return bot("تم الحجز ✓ رقم حجزك #"+ar(code)+"\nبنستناك "+bk.label+" الساعة "+fmt(bk.m)+" عند "+bName(bk.b)+". تعال قبلها بـ ٥ دقايق.\n\nهاي الرسالة اللي بتوصل للمحل:\n\n"+msg,["مواعيدي","الموقع","شكراً"],copyBtn(msg))}
+absorb(t,true);return next()}
+if(has(t,I.mine)){const l=myList();if(!l.length)return bot("ما عندك مواعيد محجوزة لسا.",["بدي أحجز","أقرب دور"]);return bot("مواعيدك:\n"+l.map(x=>"• #"+ar(x.code)+": "+x.svc+"، "+x.label+" الساعة "+fmt(x.m)+" عند "+bName(x.b)).join("\n"),l.map(x=>"الغي #"+ar(x.code)).concat(["بدي أحجز"]))}
+if(has(t,I.cancel)){const c=(t.match(/\d+/)||[])[0];const l=myList();
+if(data.svc&&!c){data={};return bot("تمام، وقفت الحجز. أي إشي ثاني؟")}
+if(!l.length){data={};return bot("ما عندك مواعيد محجوزة عشان ألغيها.")}
+const target=c?saved.find(x=>String(x.code)===c):l.length===1?l[0]:null;
+if(!target)return bot("أي موعد بدك تلغي؟",l.map(x=>"الغي #"+ar(x.code)));
+saved=saved.filter(x=>x!==target);persist();data={};return bot("لغيت موعد #"+ar(target.code)+" ("+target.svc+"، "+target.label+"). إذا بدك موعد جديد احكيلي.",["بدي أحجز","شكراً"])}
+if(has(t,I.price)&&!findDay(t)&&findTime(t,false)==null){const s=findSvc(t);if(s)return bot(s.n+": "+money(s.p)+" ("+ar(s.d)+" دقيقة تقريباً).\nبدك أحجزلك؟",["بدي أحجز "+s.n,"الأسعار"]);return bot("الأسعار:\n"+SVC.map(s=>"• "+s.n+": "+money(s.p)).join("\n"),["بدي أحجز","أقرب دور"])}
+if(has(t,I.wait)){for(let o=0;o<7;o++){const l=slots(o,null,30);if(l.length){const x=l[0];data={svc:data.svc||SVC[0],day:o,barber:"any"};return bot("أقرب دور: "+dayFull(o)+" الساعة "+fmt(x.m)+" عند "+bName(x.b)+".\nبدك أحجزه؟",["احجز "+dayLabel(o)+" "+fmt(x.m),"وقت ثاني"])}}}
+if(has(t,I.hours))return bot("دوامنا من ١٠ الصبح لـ ١٠ المسا كل يوم، والجمعة من ٢ الظهر لـ ١٠ المسا.")
+if(has(t,I.loc))return bot("موقعنا: "+R.area+". في مواقف بالشارع الخلفي.")
+if(has(t,I.pay))return bot("الدفع "+R.pay+"، بالمحل بعد الحلاقة.")
+if(has(t,I.barbers))return bot("عنا ٣ حلاقين: "+BARB.map(b=>b.n).join("، ")+". بتقدر تختار واحد أو تحجز عند أي واحد فاضي.",["بدي أحجز","أقرب دور"])
+if(has(t,I.svcs))return bot("خدماتنا:\n"+SVC.map(s=>"• "+s.n+": "+money(s.p)).join("\n"),["بدي أحجز","أقرب دور"])
+if(has(t,I.thanks)&&!findSvc(t))return bot("العفو، نعيماً سلفاً ✂️ بنستناك.")
+const before=JSON.stringify(data);const got=absorb(t,false);
+if(got.s||got.d!=null||got.b||got.tm!=null||has(t,I.book)){if(t.includes("يوم ثاني")){data.day=null;data.time=null;data.b=null}if(t.includes("وقت ثاني")){data.time=null;data.b=null}return next()}
+if(has(t,I.greet))return bot("أهلين وسهلين بـ "+R.name+"! بتقدر تحجز موعد، تسأل عن الأسعار، أو تشوف أقرب دور فاضي.")
+bot("آسف، ما فهمت عليك منيح. بتقدر تكتب مثلاً: بدي شعر ودقن بكرا الساعة ٥ عند سامر.")}
+function send(text){text=(text||"").trim();if(!text)return;add("u",text);q.value="";reply(text)}
+document.getElementById("f").addEventListener("submit",e=>{e.preventDefault();send(q.value)});
+const TRIES=["بدي شعر ودقن بكرا الساعة ٥ عند سامر","قديش الصبغة؟","أقرب دور","بدي أحجز لابني","مواعيدي","بتفتحو الجمعة؟"];
+const ul=document.getElementById("tries");TRIES.forEach(s=>{const li=document.createElement("li");const b=document.createElement("button");b.type="button";b.textContent=s;b.onclick=()=>{send(s);q.focus()};li.appendChild(b);ul.appendChild(li)});
+bot("أهلين بـ "+R.name+" ✂️\nأنا مساعد الحجز. احكيلي شو بدك ومتى، مثلاً: بدي حلاقة بكرا الساعة ٦.");
+}
+</script>
+</body>
+</html>
