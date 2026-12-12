@@ -3,30 +3,101 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>بوتات محادثة بالعربي</title>
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600&display=swap" rel="stylesheet">
+<title>بوتات محادثة عربية · Abood Dmour</title>
+<meta name="description" content="أمثلة تعمل لبوتات محادثة عربية تفهم الفصحى واللهجة الأردنية: بوت طلبات لمطعم وبوت حجز مواعيد لصالون حلاقة.">
+<meta property="og:title" content="بوتات محادثة عربية · Abood Dmour">
+<meta property="og:description" content="جرّب بوت طلبات لمطعم وبوت حجز مواعيد، يعملان بالكامل داخل المتصفح.">
+<meta property="og:image" content="assets/restaurant.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f6f3ec,#15191c);--ink:light-dark(#1d2226,#eef0ef);--card:light-dark(#fff,#20262a);--acc:#c9a24a}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Readex Pro",Tahoma,sans-serif}
-main{max-width:760px;margin:0 auto;padding:48px 20px}
-h1{font-size:clamp(28px,5vw,40px);margin:0 0 8px}
-p{margin:0 0 28px;opacity:.85}
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-a.card{display:block;background:var(--card);border-radius:18px;padding:22px;color:inherit;text-decoration:none;border-top:5px solid var(--acc);box-shadow:0 8px 24px rgba(0,0,0,.08)}
-a.card:hover{transform:translateY(-2px)}
-a.card b{display:block;font-size:20px;margin-bottom:6px}
-small{display:block;margin-top:28px;opacity:.65}
+:root{color-scheme:light dark;
+  --bg:light-dark(#f5f3ee,#0f1316);--ink:light-dark(#171c20,#eceff0);--mute:light-dark(#5b646b,#9aa5ad);
+  --card:light-dark(#ffffff,#181e22);--line:light-dark(#e6e2d9,#262e33);--acc:#d9a441;--acc2:#8f1d2c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Readex Pro",Tahoma,sans-serif}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header.hero{padding:72px 0 40px;background:
+  radial-gradient(900px 400px at 85% -10%,color-mix(in srgb,var(--acc) 28%,transparent),transparent 70%),
+  radial-gradient(700px 360px at 5% 0%,color-mix(in srgb,var(--acc2) 22%,transparent),transparent 70%)}
+.tag{display:inline-block;font-size:14px;padding:4px 12px;border:1px solid var(--line);border-radius:99px;color:var(--mute);background:var(--card)}
+h1{font-size:clamp(32px,5.5vw,54px);line-height:1.2;margin:18px 0 12px;letter-spacing:-.5px}
+.lead{max-width:640px;color:var(--mute);margin:0 0 26px;font-size:18px}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:8px}
+.stats div b{display:block;font-size:24px}
+.stats div span{color:var(--mute);font-size:14px}
+section{padding:36px 0}
+h2{font-size:26px;margin:0 0 18px}
+.demos{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.demo{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.demo:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.12)}
+.demo img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:1px solid var(--line);display:block}
+.demo .body{padding:20px 22px 22px}
+.demo b{font-size:21px;display:block;margin-bottom:4px}
+.demo p{margin:0 0 14px;color:var(--mute)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips span{font-size:13px;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--acc) 16%,transparent)}
+.go{margin-top:16px;font-weight:500;color:var(--acc)}
+.feat{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.feat div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.feat b{display:block;margin-bottom:4px}
+.feat span{color:var(--mute);font-size:15px}
+footer{padding:36px 0 56px;color:var(--mute);font-size:14px;border-top:1px solid var(--line);margin-top:20px}
 </style>
 </head>
 <body>
-<main>
-<h1>بوتات محادثة بالعربي</h1>
-<p>أمثلة شغّالة لبوتات بترد على الزبائن باللهجة الأردنية والفصحى، كلها داخل المتصفح بدون خدمات مدفوعة.</p>
-<div class="grid">
-<a class="card" href="restaurant/"><b>بوت طلبات لمطعم</b>بيعرض المنيو، بيحسب الفاتورة، وبياخد الطلب أو حجز الطاولة.</a>
-<a class="card" href="barber/"><b>بوت حجز لمحل حلاقة</b>بيعرف مين من الحلاقين فاضي، بيقترح أقرب وقت، وبيحفظ الحجز وبيلغيه.</a>
-</div>
-<small>المحلات والأسعار والعناوين تجريبية للعرض فقط.</small>
+<header class="hero">
+  <div class="wrap">
+    <span class="tag">معرض أعمال · Abood Dmour</span>
+    <h1>بوتات محادثة عربية<br>تفهم زبائنك كما يتكلمون</h1>
+    <p class="lead">نموذجان يعملان الآن: بوت يستقبل طلبات مطعم ويحسب الفاتورة، وبوت يحجز مواعيد صالون حلاقة. كلاهما يفهم الفصحى واللهجة الأردنية ويعمل بالكامل داخل المتصفح.</p>
+    <div class="stats">
+      <div><b>2</b><span>نموذج يعمل</span></div>
+      <div><b>فصحى + لهجة</b><span>فهم الرسائل</span></div>
+      <div><b>$0</b><span>تكلفة تشغيل شهرية</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>جرّب النماذج</h2>
+    <div class="demos">
+      <a class="demo" href="restaurant/">
+        <img src="assets/restaurant.jpg" alt="لقطة من بوت طلبات المطعم">
+        <div class="body">
+          <b>بوت طلبات لمطعم</b>
+          <p>يعرض قائمة الطعام والأسعار، ويضيف الأصناف للطلب ويحسب الفاتورة، ويأخذ حجز الطاولة خطوة بخطوة.</p>
+          <div class="chips"><span>طلبات</span><span>فاتورة</span><span>حجز طاولة</span></div>
+          <div class="go">افتح النموذج ←</div>
+        </div>
+      </a>
+      <a class="demo" href="barber/">
+        <img src="assets/barber.jpg" alt="لقطة من بوت حجز صالون الحلاقة">
+        <div class="body">
+          <b>بوت حجز مواعيد لصالون</b>
+          <p>يفهم الخدمة واليوم والساعة والحلاق في جملة واحدة، ويقترح أقرب وقت متاح، ويحفظ الحجز برقم ويلغيه.</p>
+          <div class="chips"><span>مواعيد</span><span>أقرب دور</span><span>إلغاء حجز</span></div>
+          <div class="go">افتح النموذج ←</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <h2>ما الذي يقدمه البوت لنشاطك</h2>
+    <div class="feat">
+      <div><b>رد فوري على مدار الساعة</b><span>الأسعار والدوام والموقع والأسئلة المتكررة دون انتظار.</span></div>
+      <div><b>يفهم طريقة كلام زبائنك</b><span>يتجاهل التشكيل والهمزات ويفهم اللهجة والفصحى.</span></div>
+      <div><b>لا يعلق</b><span>إذا لم يفهم الرسالة يعرض خيارات بدل أن يتوقف.</span></div>
+      <div><b>خفيف وسهل التركيب</b><span>صفحة واحدة تعمل في المتصفح، ويمكن تركيبها على موقعك.</span></div>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="wrap">الأسماء والأسعار والعناوين في النماذج تجريبية للعرض فقط. الكود على <a href="https://github.com/abooddmour/arabic-chatbots">GitHub</a>.</div>
+</footer>
 </body>
 </html>
