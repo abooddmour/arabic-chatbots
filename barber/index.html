@@ -3,16 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>بوت حجز مواعيد لمحل حلاقة</title>
-<meta name="description" content="بوت محادثة تجريبي لمحل حلاقة رجالي بيحجز مواعيد باللهجة الأردنية. بيفهم جملة كاملة زي بدي شعر ودقن بكرا الساعة ٥ عند سامر، وبيشيك على المواعيد الفاضية لكل حلاق، وبيقترح أقرب وقت لو الموعد محجوز، وبيحفظ الحجز وبيلغيه. كله شغال داخل المتصفح بدون خدمات مدفوعة.">
+<title>بوت حجز مواعيد صالون · Abood Dmour</title>
+<meta name="description" content="بوت تجريبي لحجز مواعيد صالون حلاقة يفهم الفصحى واللهجة الأردنية: يفهم الخدمة واليوم والساعة والحلاق من جملة واحدة ويقترح أقرب موعد متاح. من أعمال Abood Dmour.">
+<meta name="author" content="Abood Dmour">
+<meta name="copyright" content="© 2026 Abood Dmour. All rights reserved.">
+<meta name="theme-color" content="#1d2226">
+<meta property="og:title" content="بوت حجز مواعيد صالون · Abood Dmour">
+<meta property="og:description" content="بوت تجريبي لحجز مواعيد صالون حلاقة يفهم الفصحى واللهجة الأردنية: يفهم الخدمة واليوم والساعة والحلاق من جملة واحدة ويقترح أقرب موعد متاح. من أعمال Abood Dmour.">
+<meta property="og:image" content="https://abooddmour.github.io/arabic-chatbots/assets/og.jpg">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a relaxed neighbourhood barber who answers fast in Jordanian dialect.
-   IDEA: the shop's booking chat, next to the week's chair schedule.
-   PICTURE: the live chat, large, with the free slots shown as tappable chips.
-   COLOUR and TYPE: charcoal and brass, with a red-white pole stripe; Aref Ruqaa for the name, Readex Pro for text.
-   LAYOUT: chat in the main column, a narrow side card; stacks on phones. */
 :root{color-scheme:light dark;
 --bg:light-dark(#1d2226,#101315);--ink:light-dark(#1d2226,#eef0ef);
 --paper:light-dark(#f6f3ec,#1a1f22);--paper2:light-dark(#ebe5d8,#242a2e);
@@ -53,11 +55,45 @@ aside button{all:unset;cursor:pointer;color:var(--ink);text-decoration:underline
 .note{font-size:13px;color:var(--muted)}
 .copy{margin-top:6px;border:0;border-radius:10px;background:var(--acc);color:#1d2226;font:inherit;font-size:14px;padding:6px 12px;cursor:pointer;min-height:36px}
 @media(max-width:820px){.wrap{grid-template-columns:minmax(0,1fr)}.chat{height:72vh}}
+.topbar{max-width:1180px;margin:0 auto 22px;display:flex;align-items:center;gap:10px;color:#fff8ee}
+.back,.theme{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 14px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:inherit;text-decoration:none;font:inherit;font-size:15px;cursor:pointer;transition:background .2s}
+.back:hover,.theme:hover{background:rgba(255,255,255,.22)}
+.theme{width:40px;padding:0}
+.who{margin-inline-start:auto;font-size:14px;opacity:.85;display:flex;align-items:center;gap:8px}
+.who img{width:24px;height:24px}
+.av{position:relative}
+.av::after{content:"";position:absolute;bottom:0;inset-inline-end:0;width:11px;height:11px;border-radius:50%;background:#2fbf71;border:2px solid var(--paper2)}
+.log{background-image:radial-gradient(color-mix(in srgb,var(--ink) 7%,transparent) 1px,transparent 1px);background-size:18px 18px}
+.typing{background:var(--bot);border-radius:16px;border-start-start-radius:4px;padding:12px 14px;display:flex;gap:4px;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:blink 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{30%{transform:translateY(-4px);opacity:1}0%,60%,100%{opacity:.35}}
+.chips{scrollbar-width:thin}
+.chip{transition:background .2s,color .2s,transform .15s}.chip:active{transform:scale(.96)}
+button.send{display:inline-flex;align-items:center;gap:8px;transition:filter .2s}button.send:hover{filter:brightness(1.12)}
+button.send svg{width:18px;height:18px}
+input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 30%,transparent)}
+aside{display:grid;gap:4px;box-shadow:0 18px 40px rgba(0,0,0,.22)}
+aside .tries{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+aside .tries li{margin:0}
+aside .tries button{display:inline-block;padding:7px 12px;border-radius:12px;border:1px solid var(--line);background:var(--paper2);text-decoration:none;font-size:14px;line-height:1.5;transition:border-color .2s,background .2s}
+aside .tries button:hover,aside .tries button:focus-visible{border-color:var(--acc)}
+aside .feats{list-style:none;padding:0}
+aside .feats li{position:relative;padding-inline-start:26px}
+aside .feats li::before{content:"";position:absolute;inset-inline-start:0;top:.45em;width:16px;height:16px;border-radius:50%;background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/11px no-repeat}
+.foot{max-width:1180px;margin:22px auto 0;color:#fff8ee;opacity:.82;font-size:14px;display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between}
+.foot a{color:inherit;text-underline-offset:4px}
+@media(prefers-reduced-motion:reduce){.typing i{animation:none}}
 </style>
 </head>
 <body>
 <div class="pole" aria-hidden="true"></div>
 <div class="band">
+<nav class="topbar" aria-label="التنقل">
+<a class="back" href="../"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>كل النماذج</a>
+<span class="who"><img src="../assets/favicon.svg" alt="" width="24" height="24">Abood Dmour</span>
+<button class="theme" type="button" id="themeBtn" aria-label="تبديل الوضع الفاتح والداكن"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</nav>
 <header>
 <h1>صالون الأصيل · حجز المواعيد</h1>
 <p>بوت بيحجز مواعيد الحلاقة بالعربي وباللهجة، بيعرف مين من الحلاقين فاضي وإيمتى، وبيقترح أقرب وقت لو موعدك محجوز. جرّب احكيله زي ما بتحكي مع الحلاق على واتساب.</p>
@@ -72,14 +108,14 @@ aside button{all:unset;cursor:pointer;color:var(--ink);text-decoration:underline
 <div class="chips" id="chips"></div>
 <form id="f" autocomplete="off">
 <input id="q" placeholder="اكتب رسالتك… مثلاً: بدي شعر ودقن بكرا الساعة ٥" aria-label="رسالتك">
-<button class="send" type="submit">إرسال</button>
+<button class="send" type="submit">إرسال<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg></button>
 </form>
 </section>
 <aside>
 <h2>جرّب تسأل</h2>
-<ul id="tries"></ul>
+<ul class="tries" id="tries"></ul>
 <h2>شو بيعمل البوت</h2>
-<ul>
+<ul class="feats">
 <li>بيفهم جملة كاملة: الخدمة واليوم والساعة والحلاق مرة وحدة.</li>
 <li>بيشيك على المواعيد الفاضية لكل حلاق، وبيقترح أقرب وقت لو المحجوز.</li>
 <li>بيحفظ حجزك برقم، وبتقدر تشوفه أو تلغيه.</li>
@@ -88,7 +124,13 @@ aside button{all:unset;cursor:pointer;color:var(--ink);text-decoration:underline
 <p class="note">محل تجريبي: الأسماء والأسعار والعنوان للعرض فقط، وبعض المواعيد محجوزة عشوائياً عشان تبيّن الفكرة. البوت شغال بالكامل داخل المتصفح بدون أي خدمة مدفوعة، والحجوزات بتنحفظ على جهازك بس.</p>
 </aside>
 </div>
+<footer class="foot"><span>© 2026 Abood Dmour. جميع الحقوق محفوظة. يُمنع نسخ الكود أو التصميم دون إذن كتابي.</span><a href="../">العودة إلى المعرض →</a></footer>
 </div>
+<script>
+{const r=document.documentElement,b=document.getElementById("themeBtn"),K="ac-theme";
+try{const t=localStorage.getItem(K);if(t)r.dataset.theme=t}catch(e){}
+b.onclick=()=>{const dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.theme=dark?"light":"dark";try{localStorage.setItem(K,r.dataset.theme)}catch(e){}}}
+</script>
 <script>
 {
 const R={name:"صالون الأصيل",area:"إربد، شارع الجامعة، قرب الدوّار الأول (عنوان تجريبي)",pay:"كاش أو كليك",open:10*60,close:22*60,friOpen:14*60};
@@ -142,7 +184,7 @@ function stamp(){return new Date().toLocaleTimeString("ar-JO",{hour:"numeric",mi
 function add(who,text,extra){const m=document.createElement("div");m.className="m "+who;m.textContent=text;if(extra)m.appendChild(extra);const t=document.createElement("span");t.className="t";t.textContent=stamp();m.appendChild(t);log.appendChild(m);log.scrollTop=log.scrollHeight}
 function setChips(arr){chips.innerHTML="";arr.forEach(c=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=c;b.onclick=()=>send(c);chips.appendChild(b)})}
 const MAIN=["بدي أحجز","الأسعار","أقرب دور","الدوام","الموقع","مواعيدي"];
-function bot(text,ch,extra){const ty=document.createElement("div");ty.className="typing";ty.textContent="بيكتب…";log.appendChild(ty);log.scrollTop=log.scrollHeight;setTimeout(()=>{ty.remove();add("b",text,extra);setChips(ch||MAIN)},350+Math.min(text.length*5,600))}
+function bot(text,ch,extra){const ty=document.createElement("div");ty.className="typing";ty.setAttribute("aria-label","بيكتب");ty.innerHTML="<i></i><i></i><i></i>";log.appendChild(ty);log.scrollTop=log.scrollHeight;setTimeout(()=>{ty.remove();add("b",text,extra);setChips(ch||MAIN)},350+Math.min(text.length*5,600))}
 function findSvc(t){const hair=SVC[0].k.some(k=>t.includes(norm(k))),beard=SVC[1].k.some(k=>t.includes(norm(k)));if(hair&&beard)return SVC[2];for(const s of SVC.slice(3))if(s.k.some(k=>t.includes(norm(k))))return s;if(hair)return SVC[0];if(beard)return SVC[1];return null}
 function findBarber(t){if(has(t,I.any))return "any";for(const b of BARB)if(b.k.some(k=>t.includes(norm(k))))return b.id;return null}
 function findDay(t){if(t.includes("بعد بكرا")||t.includes("بعد بكره"))return 2;if(/(^| )(بكرا|بكره|غدا|بكير بكرا)( |$)/.test(t))return 1;if(/(^| )(اليوم|هسا|هلق|هلا فاضي|الليله)( |$)/.test(t))return 0;for(let o=0;o<7;o++){if(t.includes(norm(DAYN[dayDate(o).getDay()])))return o}return null}

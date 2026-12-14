@@ -2,102 +2,422 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>بوتات محادثة عربية · Abood Dmour</title>
-<meta name="description" content="أمثلة تعمل لبوتات محادثة عربية تفهم الفصحى واللهجة الأردنية: بوت طلبات لمطعم وبوت حجز مواعيد لصالون حلاقة.">
+<meta name="description" content="بوتات محادثة عربية تفهم الفصحى واللهجة الأردنية: بوت طلبات لمطعم وبوت حجز مواعيد لصالون حلاقة، يعملان مباشرة داخل المتصفح. معرض أعمال Abood Dmour.">
+<meta name="author" content="Abood Dmour">
+<meta name="copyright" content="© 2026 Abood Dmour. All rights reserved.">
+<meta name="theme-color" content="#080b16">
+<meta property="og:type" content="website">
 <meta property="og:title" content="بوتات محادثة عربية · Abood Dmour">
-<meta property="og:description" content="جرّب بوت طلبات لمطعم وبوت حجز مواعيد، يعملان بالكامل داخل المتصفح.">
-<meta property="og:image" content="assets/restaurant.jpg">
+<meta property="og:description" content="جرّب بوت طلبات لمطعم وبوت حجز مواعيد لصالون، يفهمان الفصحى واللهجة الأردنية.">
+<meta property="og:url" content="https://abooddmour.github.io/arabic-chatbots/">
+<meta property="og:image" content="https://abooddmour.github.io/arabic-chatbots/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
-  --bg:light-dark(#f5f3ee,#0f1316);--ink:light-dark(#171c20,#eceff0);--mute:light-dark(#5b646b,#9aa5ad);
-  --card:light-dark(#ffffff,#181e22);--line:light-dark(#e6e2d9,#262e33);--acc:#d9a441;--acc2:#8f1d2c}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Readex Pro",Tahoma,sans-serif}
-a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
-header.hero{padding:72px 0 40px;background:
-  radial-gradient(900px 400px at 85% -10%,color-mix(in srgb,var(--acc) 28%,transparent),transparent 70%),
-  radial-gradient(700px 360px at 5% 0%,color-mix(in srgb,var(--acc2) 22%,transparent),transparent 70%)}
-.tag{display:inline-block;font-size:14px;padding:4px 12px;border:1px solid var(--line);border-radius:99px;color:var(--mute);background:var(--card)}
-h1{font-size:clamp(32px,5.5vw,54px);line-height:1.2;margin:18px 0 12px;letter-spacing:-.5px}
-.lead{max-width:640px;color:var(--mute);margin:0 0 26px;font-size:18px}
-.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:8px}
-.stats div b{display:block;font-size:24px}
-.stats div span{color:var(--mute);font-size:14px}
-section{padding:36px 0}
-h2{font-size:26px;margin:0 0 18px}
-.demos{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
-.demo{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
-.demo:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.12)}
-.demo img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:1px solid var(--line);display:block}
-.demo .body{padding:20px 22px 22px}
-.demo b{font-size:21px;display:block;margin-bottom:4px}
-.demo p{margin:0 0 14px;color:var(--mute)}
+:root{
+  --bg:#080b16;--bg2:#0d1222;--ink:#eef1f8;--mute:#9aa4bd;--line:rgba(255,255,255,.09);
+  --glass:rgba(255,255,255,.045);--glass2:rgba(255,255,255,.075);
+  --gold:#f5c76a;--amber:#e0703a;--teal:#3fd0c9;--rose:#e2557a;
+  --grad:linear-gradient(120deg,var(--gold),var(--amber) 55%,var(--rose));
+  --r:22px;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Readex Pro",Tahoma,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,28px)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+
+.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.aurora i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:drift 22s ease-in-out infinite alternate}
+.aurora i:nth-child(1){width:46vw;height:46vw;background:#7a3cff33;top:-14vw;right:-10vw}
+.aurora i:nth-child(2){width:38vw;height:38vw;background:#e0703a38;top:20vh;left:-14vw;animation-duration:28s}
+.aurora i:nth-child(3){width:34vw;height:34vw;background:#3fd0c92a;bottom:-12vw;right:20vw;animation-duration:32s}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:26px 26px;
+  -webkit-mask-image:linear-gradient(to bottom,#000,transparent 70%);mask-image:linear-gradient(to bottom,#000,transparent 70%)}
+@keyframes drift{to{transform:translate3d(6vw,5vh,0) scale(1.15)}}
+
+nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);
+  background:rgba(8,11,22,.6);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:66px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.2px}
+.brand img{width:34px;height:34px}
+.brand small{display:block;font-size:12px;color:var(--mute);font-weight:400;line-height:1.2}
+.links{display:flex;gap:6px;margin-inline-start:auto}
+.links a{padding:8px 14px;border-radius:99px;color:var(--mute);font-size:15px;transition:.2s}
+.links a:hover{color:var(--ink);background:var(--glass2)}
+.gh{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--glass);font-size:15px;transition:.2s}
+.gh:hover{border-color:rgba(245,199,106,.5)}
+@media(max-width:860px){.links{display:none}.gh{margin-inline-start:auto}}
+
+.hero{padding:clamp(40px,7vw,88px) 0 30px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center}
+@media(max-width:940px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:6px 16px;border-radius:99px;border:1px solid var(--line);background:var(--glass);font-size:14px;color:var(--mute)}
+.pulse{width:9px;height:9px;border-radius:50%;background:#35d07f;box-shadow:0 0 0 0 #35d07f88;animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px #35d07f00}100%{box-shadow:0 0 0 0 #35d07f00}}
+h1{font-size:clamp(38px,6vw,68px);line-height:1.18;font-weight:700;margin:22px 0 18px;letter-spacing:-.5px;text-wrap:balance}
+.gt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:56ch;margin:0 0 30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:14px;font-weight:600;font-size:16px;transition:transform .2s,box-shadow .2s,background .2s;min-height:52px}
+.btn.p{background:var(--grad);color:#1a0f08;box-shadow:0 12px 34px -10px rgba(224,112,58,.65)}
+.btn.p:hover{transform:translateY(-2px);box-shadow:0 18px 40px -10px rgba(224,112,58,.8)}
+.btn.g{border:1px solid var(--line);background:var(--glass)}
+.btn.g:hover{background:var(--glass2);transform:translateY(-2px)}
+.btn svg{width:18px;height:18px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px;max-width:620px}
+.stats div{padding:14px 12px;border-radius:16px;border:1px solid var(--line);background:var(--glass);text-align:center}
+.stats b{display:block;font-size:24px;font-weight:700;line-height:1.3;direction:ltr}
+.stats span{font-size:13px;color:var(--mute)}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.stage{position:relative;display:flex;flex-direction:column;align-items:center}
+.stage::before{content:"";position:absolute;top:12%;width:78%;aspect-ratio:1;border-radius:50%;background:conic-gradient(from 0deg,#f5c76a55,#e2557a44,#3fd0c944,#f5c76a55);filter:blur(60px);animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.tabs{position:relative;display:flex;gap:6px;padding:5px;border-radius:99px;border:1px solid var(--line);background:rgba(8,11,22,.7);margin-bottom:18px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.tabs button{all:unset;cursor:pointer;padding:7px 18px;border-radius:99px;font-size:14px;color:var(--mute);transition:.25s}
+.tabs button[aria-selected=true]{background:var(--ink);color:#0b1020;font-weight:600}
+.tabs button:focus-visible{outline:3px solid var(--gold)}
+.phone{position:relative;width:min(340px,86vw);height:600px;border-radius:44px;padding:12px;background:linear-gradient(160deg,#2a2f3f,#0f1220);
+  box-shadow:0 0 0 1.5px #3a4054,0 40px 80px -20px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.06);transform:perspective(1400px) rotateY(-8deg) rotateX(4deg);transition:transform .6s}
+.phone:hover{transform:perspective(1400px) rotateY(0) rotateX(0)}
+.screen{height:100%;border-radius:34px;overflow:hidden;display:flex;flex-direction:column;background:#efe7dc;color:#2a1a14;transition:background .5s}
+.notch{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:96px;height:26px;border-radius:99px;background:#05060b;z-index:2}
+.ph-top{display:flex;align-items:center;gap:10px;padding:46px 16px 12px;color:#fff;transition:background .5s;background:#8e1b2c}
+.ph-av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);font-size:18px}
+.ph-top b{display:block;font-size:15px;line-height:1.3}
+.ph-top small{font-size:12px;opacity:.85}
+.ph-log{flex:1;padding:14px 12px;display:flex;flex-direction:column;gap:8px;overflow:hidden;justify-content:flex-end;
+  background-image:radial-gradient(rgba(0,0,0,.06) 1px,transparent 1px);background-size:16px 16px}
+.bub{max-width:84%;padding:8px 12px;border-radius:16px;font-size:14px;line-height:1.6;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.08);animation:pop .35s cubic-bezier(.2,.9,.3,1.3)}
+.bub.b{align-self:flex-start;background:#fff;border-start-start-radius:4px}
+.bub.u{align-self:flex-end;border-start-end-radius:4px}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.96)}}
+.dots{align-self:flex-start;background:#fff;border-radius:16px;padding:10px 14px;display:flex;gap:4px}
+.dots i{width:7px;height:7px;border-radius:50%;background:#9a8f86;animation:blink 1.2s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes blink{30%{transform:translateY(-4px);opacity:1}0%,60%,100%{opacity:.4}}
+.ph-in{display:flex;gap:8px;padding:10px 12px 18px;background:rgba(255,255,255,.6)}
+.ph-in span{flex:1;background:#fff;border-radius:99px;padding:9px 14px;font-size:13px;color:#8a7f76}
+.ph-in i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;transition:background .5s;background:#8e1b2c}
+
+.marquee{padding:34px 0 6px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);overflow:hidden}
+.row{display:flex;gap:12px;width:max-content;animation:slide 60s linear infinite}
+.row.r2{animation-direction:reverse;animation-duration:70s;margin-top:12px}
+.row span{white-space:nowrap;padding:10px 18px;border-radius:99px;border:1px solid var(--line);background:var(--glass);color:var(--mute);font-size:15px}
+.row span::before{content:"«";color:var(--gold);margin-inline-end:6px}
+.row span::after{content:"»";color:var(--gold);margin-inline-start:6px}
+@keyframes slide{to{transform:translateX(50%)}}
+
+section{padding:clamp(56px,8vw,96px) 0 0;scroll-margin-top:70px}
+.head{max-width:720px;margin-bottom:34px}
+.eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:1px;color:var(--gold);margin-bottom:10px}
+h2{font-size:clamp(28px,4vw,42px);line-height:1.3;margin:0 0 12px;text-wrap:balance}
+.head p{margin:0;color:var(--mute)}
+
+.demos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+@media(max-width:860px){.demos{grid-template-columns:minmax(0,1fr)}}
+.demo{position:relative;border-radius:28px;padding:1px;background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,.03));transition:transform .35s,opacity .8s}
+.demo:hover{transform:translateY(-6px)}
+.demo .in{border-radius:27px;background:linear-gradient(180deg,#121830,#0c1122);overflow:hidden;height:100%;display:flex;flex-direction:column}
+.shot{position:relative;margin:18px 18px 0;border-radius:16px 16px 0 0;overflow:hidden;border:1px solid var(--line);border-bottom:0}
+.shot .bar{display:flex;gap:6px;align-items:center;padding:10px 12px;background:#1a2036}
+.shot .bar i{flex:none;width:10px;height:10px;border-radius:50%;background:#3a4260}
+.shot .bar em{margin-inline-start:10px;font-style:normal;font-size:12px;color:var(--mute);direction:ltr;background:#0f1424;padding:2px 10px;border-radius:6px;flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shot img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;transition:transform 1.2s ease}
+.demo:hover .shot img{transform:scale(1.04)}
+.demo .body{padding:24px 26px 26px;display:flex;flex-direction:column;gap:12px;flex:1}
+.demo h3{margin:0;font-size:23px;display:flex;align-items:center;gap:12px}
+.demo h3 .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:20px;flex:none}
+.demo p{margin:0;color:var(--mute)}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
-.chips span{font-size:13px;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--acc) 16%,transparent)}
-.go{margin-top:16px;font-weight:500;color:var(--acc)}
-.feat{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
-.feat div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
-.feat b{display:block;margin-bottom:4px}
-.feat span{color:var(--mute);font-size:15px}
-footer{padding:36px 0 56px;color:var(--mute);font-size:14px;border-top:1px solid var(--line);margin-top:20px}
+.chips span{font-size:13px;padding:4px 12px;border-radius:99px;background:var(--glass2);border:1px solid var(--line)}
+.demo .go{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--gold)}
+.demo .go svg{transition:transform .25s}
+.demo:hover .go svg{transform:translateX(-5px)}
+
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.bento .c{position:relative;padding:24px;border-radius:var(--r);border:1px solid var(--line);background:var(--glass);overflow:hidden;transition:border-color .3s,background .3s,opacity .8s,transform .8s}
+.bento .c:hover{border-color:rgba(245,199,106,.35);background:var(--glass2)}
+.bento .c.w{grid-column:span 2}
+.bento .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:14px;background:linear-gradient(140deg,rgba(245,199,106,.22),rgba(226,85,122,.14));border:1px solid rgba(245,199,106,.25)}
+.bento .ic svg{width:22px;height:22px;stroke:var(--gold)}
+.bento b{display:block;font-size:18px;margin-bottom:6px}
+.bento span{color:var(--mute);font-size:15px;line-height:1.7}
+@media(max-width:940px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.bento{grid-template-columns:minmax(0,1fr)}.bento .c.w{grid-column:auto}}
+
+.engine{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:start}
+@media(max-width:900px){.engine{grid-template-columns:minmax(0,1fr)}}
+.steps{list-style:none;margin:0;padding:0;position:relative}
+.steps::before{content:"";position:absolute;inset-inline-start:21px;top:24px;bottom:24px;width:2px;background:var(--line)}
+.steps::after{content:"";position:absolute;inset-inline-start:21px;top:24px;width:2px;height:var(--fill,0%);max-height:calc(100% - 48px);background:var(--grad);transition:height 1.6s ease .3s}
+.steps li{position:relative;display:flex;gap:16px;padding:12px 0}
+.steps .n{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--bg2);border:1px solid rgba(245,199,106,.4);color:var(--gold);z-index:1}
+.steps b{display:block;margin-bottom:2px}
+.steps span{color:var(--mute);font-size:15px}
+.lab{border-radius:26px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));padding:clamp(20px,3vw,30px)}
+.lab h3{margin:0 0 4px;font-size:20px}
+.lab>p{margin:0 0 16px;color:var(--mute);font-size:15px}
+.lab input{width:100%;font:inherit;font-size:17px;padding:14px 18px;border-radius:14px;border:1px solid rgba(245,199,106,.35);background:#0b1020;color:var(--ink)}
+.lab .out{margin-top:18px;display:grid;gap:14px}
+.lab .k{font-size:13px;color:var(--mute);margin-bottom:6px}
+.lab .v{padding:12px 16px;border-radius:12px;background:#0b1020;border:1px dashed var(--line);font-size:16px;min-height:50px;word-break:break-word}
+.tags{display:flex;gap:8px;flex-wrap:wrap;min-height:34px}
+.tags span{padding:5px 12px;border-radius:99px;font-size:14px;animation:pop .3s}
+.tags .i{background:rgba(63,208,201,.14);border:1px solid rgba(63,208,201,.35);color:#9ff0ec}
+.tags .e{background:rgba(245,199,106,.14);border:1px solid rgba(245,199,106,.35);color:#ffe2a6}
+.tags .none{color:var(--mute);font-size:14px;padding:5px 0;border:0}
+.try{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.try button{all:unset;cursor:pointer;font-size:13px;padding:5px 12px;border-radius:99px;border:1px solid var(--line);color:var(--mute);transition:.2s}
+.try button:hover,.try button:focus-visible{color:var(--ink);border-color:rgba(245,199,106,.45)}
+
+.stack{display:flex;gap:10px;flex-wrap:wrap}
+.stack span{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:14px;border:1px solid var(--line);background:var(--glass);font-size:15px}
+.stack i{width:8px;height:8px;border-radius:50%}
+.final{margin-top:clamp(56px,8vw,96px);border-radius:32px;padding:clamp(32px,5vw,56px);text-align:center;position:relative;overflow:hidden;
+  background:radial-gradient(600px 260px at 50% -20%,rgba(245,199,106,.25),transparent 70%),linear-gradient(180deg,#121830,#0c1122);border:1px solid var(--line)}
+.final h2{margin-bottom:10px}
+.final p{color:var(--mute);margin:0 auto 26px;max-width:54ch}
+.final .cta{justify-content:center}
+
+footer{margin-top:64px;border-top:1px solid var(--line);padding:30px 0 40px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;gap:14px 28px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+footer a{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(245,199,106,.5);text-underline-offset:4px}
+.copy b{color:var(--ink);font-weight:600}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.on{opacity:1;transform:none}
+.demo.rv.on:hover{transform:translateY(-6px)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grain" aria-hidden="true"></div>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/favicon.svg" alt="" width="34" height="34"><span>Abood Dmour<small>بوتات محادثة عربية</small></span></a>
+    <div class="links">
+      <a href="#demos">النماذج</a>
+      <a href="#features">المميزات</a>
+      <a href="#engine">كيف يعمل</a>
+    </div>
+    <a class="gh" href="https://github.com/abooddmour" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
+  </div>
+</nav>
+
 <header class="hero">
   <div class="wrap">
-    <span class="tag">معرض أعمال · Abood Dmour</span>
-    <h1>بوتات محادثة عربية<br>تفهم زبائنك كما يتكلمون</h1>
-    <p class="lead">نموذجان يعملان الآن: بوت يستقبل طلبات مطعم ويحسب الفاتورة، وبوت يحجز مواعيد صالون حلاقة. كلاهما يفهم الفصحى واللهجة الأردنية ويعمل بالكامل داخل المتصفح.</p>
-    <div class="stats">
-      <div><b>2</b><span>نموذج يعمل</span></div>
-      <div><b>فصحى + لهجة</b><span>فهم الرسائل</span></div>
-      <div><b>$0</b><span>تكلفة تشغيل شهرية</span></div>
+    <div>
+      <span class="pill rv"><span class="pulse"></span>نموذجان يعملان الآن · جرّبهما بنفسك</span>
+      <h1 class="rv">بوتات محادثة <span class="gt">تفهم زبائنك</span><br>كما يتكلمون</h1>
+      <p class="lead rv">بوتات عربية لخدمة العملاء تفهم الفصحى واللهجة الأردنية، تستقبل الطلبات وتحسب الفاتورة وتحجز المواعيد على مدار الساعة، وتعمل مباشرة داخل المتصفح دون أي تكلفة تشغيل.</p>
+      <div class="cta rv">
+        <a class="btn p" href="restaurant/">جرّب بوت المطعم<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></a>
+        <a class="btn g" href="barber/">جرّب بوت الحجز</a>
+      </div>
+      <div class="stats rv">
+        <div><b data-n="2">2</b><span>نموذج يعمل</span></div>
+        <div><b>24/7</b><span>رد فوري</span></div>
+        <div><b data-n="100" data-s="%">100%</b><span>داخل المتصفح</span></div>
+        <div><b data-n="0" data-p="$">$0</b><span>تكلفة شهرية</span></div>
+      </div>
+    </div>
+
+    <div class="stage rv" aria-label="عرض حي لمحادثة مع البوت">
+      <div class="tabs" role="tablist" aria-label="اختر النموذج">
+        <button role="tab" aria-selected="true" data-i="0">مطعم</button>
+        <button role="tab" aria-selected="false" data-i="1">صالون حلاقة</button>
+      </div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="screen" id="scr">
+          <div class="ph-top" id="phTop"><div class="ph-av" id="phAv">🍽️</div><div><b id="phName">مطعم بيت الياسمين</b><small>متصل الآن</small></div></div>
+          <div class="ph-log" id="phLog"></div>
+          <div class="ph-in"><span>اكتب رسالتك…</span><i id="phSend"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg></i></div>
+        </div>
+      </div>
     </div>
   </div>
 </header>
 
+<div class="marquee" aria-hidden="true">
+  <div class="row" id="r1"></div>
+  <div class="row r2" id="r2"></div>
+</div>
+
 <main class="wrap">
-  <section>
-    <h2>جرّب النماذج</h2>
+  <section id="demos">
+    <div class="head rv">
+      <span class="eyebrow">النماذج</span>
+      <h2>جرّب البوتات كأنك زبون حقيقي</h2>
+      <p>اكتب بالطريقة التي تكتب بها لأي محل على واتساب، والبوت يفهم ويرد ويكمل معك حتى نهاية الطلب أو الحجز.</p>
+    </div>
     <div class="demos">
-      <a class="demo" href="restaurant/">
-        <img src="assets/restaurant.jpg" alt="لقطة من بوت طلبات المطعم">
-        <div class="body">
-          <b>بوت طلبات لمطعم</b>
-          <p>يعرض قائمة الطعام والأسعار، ويضيف الأصناف للطلب ويحسب الفاتورة، ويأخذ حجز الطاولة خطوة بخطوة.</p>
-          <div class="chips"><span>طلبات</span><span>فاتورة</span><span>حجز طاولة</span></div>
-          <div class="go">افتح النموذج ←</div>
+      <a class="demo rv" href="restaurant/">
+        <div class="in">
+          <div class="shot"><div class="bar"><i></i><i></i><i></i><em>abooddmour.github.io/arabic-chatbots/restaurant</em></div>
+            <img src="assets/restaurant.jpg" alt="واجهة بوت طلبات المطعم" width="1280" height="800" loading="lazy"></div>
+          <div class="body">
+            <h3><span class="ic" style="background:#8e1b2c40">🍽️</span>بوت طلبات لمطعم</h3>
+            <p>يعرض قائمة الطعام والأسعار، ويضيف الأصناف إلى الطلب ويحسب الفاتورة والتوصيل، ويجهّز رسالة الطلب للمطعم، ويحجز طاولة خطوة بخطوة.</p>
+            <div class="chips"><span>قائمة الطعام</span><span>فاتورة تلقائية</span><span>توصيل</span><span>حجز طاولة</span></div>
+            <span class="go">افتح النموذج<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span>
+          </div>
         </div>
       </a>
-      <a class="demo" href="barber/">
-        <img src="assets/barber.jpg" alt="لقطة من بوت حجز صالون الحلاقة">
-        <div class="body">
-          <b>بوت حجز مواعيد لصالون</b>
-          <p>يفهم الخدمة واليوم والساعة والحلاق في جملة واحدة، ويقترح أقرب وقت متاح، ويحفظ الحجز برقم ويلغيه.</p>
-          <div class="chips"><span>مواعيد</span><span>أقرب دور</span><span>إلغاء حجز</span></div>
-          <div class="go">افتح النموذج ←</div>
+      <a class="demo rv" href="barber/">
+        <div class="in">
+          <div class="shot"><div class="bar"><i></i><i></i><i></i><em>abooddmour.github.io/arabic-chatbots/barber</em></div>
+            <img src="assets/barber.jpg" alt="واجهة بوت حجز صالون الحلاقة" width="1280" height="800" loading="lazy"></div>
+          <div class="body">
+            <h3><span class="ic" style="background:#c9a24a33">✂️</span>بوت حجز مواعيد لصالون</h3>
+            <p>يفهم الخدمة واليوم والساعة والحلاق من جملة واحدة، ويتحقق من المواعيد المتاحة، ويقترح أقرب وقت إذا كان الموعد محجوزاً، ويحفظ الحجز برقم ويلغيه.</p>
+            <div class="chips"><span>فهم جملة كاملة</span><span>أقرب دور</span><span>رقم حجز</span><span>إلغاء</span></div>
+            <span class="go">افتح النموذج<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span>
+          </div>
         </div>
       </a>
     </div>
   </section>
 
-  <section>
-    <h2>ما الذي يقدمه البوت لنشاطك</h2>
-    <div class="feat">
-      <div><b>رد فوري على مدار الساعة</b><span>الأسعار والدوام والموقع والأسئلة المتكررة دون انتظار.</span></div>
-      <div><b>يفهم طريقة كلام زبائنك</b><span>يتجاهل التشكيل والهمزات ويفهم اللهجة والفصحى.</span></div>
-      <div><b>لا يعلق</b><span>إذا لم يفهم الرسالة يعرض خيارات بدل أن يتوقف.</span></div>
-      <div><b>خفيف وسهل التركيب</b><span>صفحة واحدة تعمل في المتصفح، ويمكن تركيبها على موقعك.</span></div>
+  <section id="features">
+    <div class="head rv">
+      <span class="eyebrow">المميزات</span>
+      <h2>ما الذي يقدمه البوت لنشاطك</h2>
+      <p>كل ما يحتاجه محل صغير ليرد على زبائنه بسرعة واحترافية، دون موظف إضافي ودون اشتراكات شهرية.</p>
+    </div>
+    <div class="bento">
+      <div class="c w rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/><path d="M12 7v5l3 2"/></svg></div><b>رد فوري على مدار الساعة</b><span>الأسعار والدوام والموقع والتوصيل والأسئلة المتكررة، بلا انتظار ولا رسائل ضائعة حتى بعد إغلاق المحل.</span></div>
+      <div class="c rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8M8 13h5"/></svg></div><b>يفهم اللهجة</b><span>«قديش» و«بقديش» و«بكم» تصل إلى المعنى نفسه.</span></div>
+      <div class="c rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m15 16 2 2 4-4"/></svg></div><b>يتجاهل التشكيل</b><span>يوحّد الهمزات والتاء المربوطة ويقرأ الأرقام العربية.</span></div>
+      <div class="c rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div><b>حجز ذكي</b><span>يتحقق من المواعيد ويقترح أقرب وقت متاح.</span></div>
+      <div class="c rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h3"/></svg></div><b>فاتورة تلقائية</b><span>يجمع الطلب ويحسب التوصيل ويجهّز رسالة جاهزة للمحل.</span></div>
+      <div class="c rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div><b>خصوصية</b><span>لا شيء يُرسل إلى خادم؛ الحجوزات تبقى على جهاز الزائر.</span></div>
+      <div class="c w rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><b>خفيف وسريع ويُركّب على أي موقع</b><span>صفحة واحدة بلا مكتبات خارجية، تفتح فوراً على الهاتف، ويمكن تخصيص القائمة والأسعار والمواعيد لأي نشاط: مطعم، صالون، عيادة أو متجر.</span></div>
     </div>
   </section>
+
+  <section id="engine">
+    <div class="head rv">
+      <span class="eyebrow">كيف يعمل</span>
+      <h2>من رسالة عشوائية إلى طلب مرتب</h2>
+      <p>أربع مراحل تحوّل أي رسالة يكتبها الزبون إلى إجراء واضح.</p>
+    </div>
+    <div class="engine">
+      <ol class="steps rv" id="steps">
+        <li><span class="n">١</span><div><b>تنظيف النص</b><span>إزالة التشكيل وتوحيد الهمزات والتاء المربوطة وتحويل الأرقام العربية.</span></div></li>
+        <li><span class="n">٢</span><div><b>فهم النية</b><span>مطابقة الرسالة مع نوايا مثل السعر والطلب والحجز والدوام، بالفصحى واللهجة.</span></div></li>
+        <li><span class="n">٣</span><div><b>استخراج التفاصيل</b><span>الأصناف والكميات، أو الخدمة واليوم والساعة والحلاق من جملة واحدة.</span></div></li>
+        <li><span class="n">٤</span><div><b>إدارة المحادثة</b><span>يسأل عن الناقص سؤالاً واحداً في كل مرة، ويعرض خيارات سريعة إن لم يفهم.</span></div></li>
+      </ol>
+      <div class="lab rv">
+        <h3>جرّب المحرّك مباشرة</h3>
+        <p>اكتب أي رسالة وشاهد كيف يقرؤها البوت.</p>
+        <input id="labIn" value="قدّيش سعر الكُنافة؟ وبتوصّلوا لإربد؟" aria-label="اكتب رسالة لتجربة المحرك" autocomplete="off">
+        <div class="try" id="labTry"></div>
+        <div class="out" aria-live="polite">
+          <div><div class="k">النص بعد التنظيف</div><div class="v" id="labNorm"></div></div>
+          <div><div class="k">النوايا المكتشفة</div><div class="tags" id="labInt"></div></div>
+          <div><div class="k">التفاصيل المستخرجة</div><div class="tags" id="labEnt"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head rv">
+      <span class="eyebrow">التقنيات</span>
+      <h2>مبني بتقنيات الويب الأساسية</h2>
+    </div>
+    <div class="stack rv">
+      <span><i style="background:#e34f26"></i>HTML5</span>
+      <span><i style="background:#2965f1"></i>CSS3</span>
+      <span><i style="background:#f7df1e"></i>JavaScript</span>
+      <span><i style="background:#3fd0c9"></i>معالجة النص العربي</span>
+      <span><i style="background:#a78bfa"></i>localStorage</span>
+      <span><i style="background:#eef1f8"></i>GitHub Pages</span>
+      <span><i style="background:#35d07f"></i>تصميم RTL متجاوب</span>
+    </div>
+  </section>
+
+  <div class="final rv">
+    <h2>تريد بوتاً كهذا لنشاطك؟</h2>
+    <p>أخصص البوت لقائمتك وأسعارك ومواعيدك ولهجة زبائنك، وأسلّمه جاهزاً للتركيب على موقعك.</p>
+    <div class="cta">
+      <a class="btn p" href="restaurant/">ابدأ التجربة</a>
+      <a class="btn g" href="https://github.com/abooddmour" rel="noopener">أعمالي على GitHub</a>
+    </div>
+  </div>
 </main>
 
 <footer>
-  <div class="wrap">الأسماء والأسعار والعناوين في النماذج تجريبية للعرض فقط. الكود على <a href="https://github.com/abooddmour/arabic-chatbots">GitHub</a>.</div>
+  <div class="wrap">
+    <div class="copy">© <span id="yr">2026</span> <b>Abood Dmour</b>. جميع الحقوق محفوظة. يُمنع نسخ الكود أو التصميم أو إعادة استخدامهما دون إذن كتابي.</div>
+    <div>الأسماء والأسعار والعناوين في النماذج تجريبية · <a href="https://github.com/abooddmour/arabic-chatbots/blob/main/LICENSE" rel="noopener">الترخيص</a></div>
+  </div>
 </footer>
+
+<script>
+{
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add("on");
+  if(e.target.id==="steps")e.target.style.setProperty("--fill","100%");
+  e.target.querySelectorAll("[data-n]").forEach(count);io.unobserve(e.target)}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+function count(el){const n=+el.dataset.n,s=el.dataset.s||"",p=el.dataset.p||"";if(reduce||!n){el.textContent=p+n+s;return}let t0;
+  const step=t=>{t0??=t;const k=Math.min((t-t0)/1100,1);el.textContent=p+Math.round(n*(1-Math.pow(1-k,3)))+s;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+document.getElementById("yr").textContent=Math.max(2026,new Date().getFullYear());
+
+const P1=["قديش المنسف؟","بدي ٢ منسف وكنافة","بتوصلو لخلدا؟","عندكم إشي نباتي؟","بدي أحجز طاولة لـ ٤","أكّد الطلب","شو الدوام يوم الجمعة؟"];
+const P2=["بدي شعر ودقن بكرا الساعة ٥ عند سامر","أقرب دور؟","قديش الصبغة؟","بدي أحجز لابني","الغي حجزي","مين من الحلاقين فاضي؟","وين موقعكم؟"];
+const fill=(id,a)=>{const r=document.getElementById(id);[...a,...a,...a,...a].forEach(x=>{const s=document.createElement("span");s.textContent=x;r.appendChild(s)})};
+fill("r1",P1);fill("r2",P2);
+
+const SC=[
+ {name:"مطعم بيت الياسمين",av:"🍽️",top:"#8e1b2c",me:"#ffe3a8",send:"#8e1b2c",bg:"#f3ebe1",
+  msgs:[["u","مرحبا، قديش المنسف؟"],["b","منسف لحم: ٧٫٥ دينار.\nبدك أضيفه لطلبك؟"],["u","بدي ٢ منسف وكنافة"],["b","ضفتلك:\n• ٢ × منسف لحم\n• ١ × كنافة نابلسية\n\nالمجموع: ١٧٫٥ دينار\nالتوصيل: ببلاش ✓"],["u","أكّد الطلب"],["b","تمام! على أي اسم الطلب؟"]]},
+ {name:"صالون الأصيل",av:"✂️",top:"#1d2226",me:"#e9d6a7",send:"#c9a24a",bg:"#efebe3",
+  msgs:[["u","بدي شعر ودقن بكرا الساعة ٥ عند سامر"],["b","الساعة ٥:٠٠ المسا محجوزة عند سامر 😕\nأقرب مواعيد فاضية:\n٤:٣٠ العصر · ٥:٣٠ المسا"],["u","٥:٣٠"],["b","في موعد ✓\n• شعر ودقن (٥ دنانير)\n• بكرا الساعة ٥:٣٠ المسا\n• الحلاق: سامر\n\nعلى أي اسم الحجز؟"]]}];
+const log=document.getElementById("phLog"),top=document.getElementById("phTop"),tabs=[...document.querySelectorAll(".tabs button")];
+let run=0;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function play(i){const my=++run;const s=SC[i];
+  tabs.forEach((b,k)=>b.setAttribute("aria-selected",String(k===i)));
+  top.style.background=s.top;document.getElementById("phName").textContent=s.name;document.getElementById("phAv").textContent=s.av;
+  document.getElementById("phSend").style.background=s.send;document.getElementById("scr").style.background=s.bg;log.replaceChildren();
+  for(const [who,t] of s.msgs){if(my!==run)return;
+    if(who==="b"){const d=document.createElement("div");d.className="dots";d.innerHTML="<i></i><i></i><i></i>";log.appendChild(d);await wait(reduce?0:900);if(my!==run)return;d.remove()}
+    const b=document.createElement("div");b.className="bub "+who;b.textContent=t;if(who==="u")b.style.background=s.me;log.appendChild(b);
+    while(log.children.length>6)log.firstChild.remove();
+    await wait(reduce?400:(who==="u"?700:1700))}
+  await wait(2800);if(my===run)play((i+1)%SC.length)}
+tabs.forEach(b=>b.onclick=()=>play(+b.dataset.i));
+play(0);
+
+const norm=s=>s.toLowerCase().replace(/[ً-ٰٟـ]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[؟?!،,.]/g," ").replace(/\s+/g," ").trim();
+const INT={"السعر":["سعر","اسعار","قديش","بقديش","بكم","كم حق"],"طلب":["بدي","اطلب","ضيف"],"حجز":["احجز","حجز","موعد","طاوله","دور"],"التوصيل":["توصيل","دليفري","بتوصلو","توصلو"],"الدوام":["دوام","بتفتحو","بتسكرو","مفتوحين","فاتحين","متى"],"الموقع":["وين","موقع","عنوان","لوكيشن"],"إلغاء":["الغي","الغاء","كنسل"],"تحية":["مرحبا","هلا","السلام","اهلين","صباح","مسا الخير"],"شكر":["شكرا","يسلمو","مشكور"]};
+const ENT={"كنافة":["كنافه"],"منسف":["منسف"],"مقلوبة":["مقلوبه"],"شاورما":["شاورما","شورما"],"فلافل":["فلافل"],"حمص":["حمص"],"شعر":["شعر","حلاقه","قصه"],"دقن":["دقن","ذقن","لحيه"],"صبغة":["صبغه"],"بكرا":["بكرا","بكره","غدا"],"اليوم":["اليوم"],"سامر":["سامر"],"يزن":["يزن"],"أبو خالد":["ابو خالد"],"إربد":["اربد"],"عمّان":["عمان"],"خلدا":["خلدا"]};
+const inp=document.getElementById("labIn");
+function tags(el,arr,c){el.replaceChildren();if(!arr.length){const s=document.createElement("span");s.className="none";s.textContent="لا شيء بعد";el.appendChild(s);return}
+  arr.forEach(x=>{const s=document.createElement("span");s.className=c;s.textContent=x;el.appendChild(s)})}
+function lab(){const t=norm(inp.value);document.getElementById("labNorm").textContent=t||"…";
+  const f=o=>Object.keys(o).filter(k=>o[k].some(w=>t.includes(w)));
+  const nums=(t.match(/\d+/g)||[]).map(n=>"الرقم "+n);
+  tags(document.getElementById("labInt"),f(INT),"i");tags(document.getElementById("labEnt"),f(ENT).concat(nums),"e")}
+inp.addEventListener("input",lab);lab();
+["بدّي ٢ منسف وكنافة","بدي شعر ودقن بكرا الساعة ٥ عند سامر","وين موقعكم؟ ومتى بتسكرو؟"].forEach(s=>{const b=document.createElement("button");b.type="button";b.textContent=s;b.onclick=()=>{inp.value=s;lab()};document.getElementById("labTry").appendChild(b)});
+}
+</script>
 </body>
 </html>
