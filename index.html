@@ -131,7 +131,7 @@ h2{font-size:clamp(28px,4vw,42px);line-height:1.3;margin:0 0 12px;text-wrap:bala
 .shot .bar{display:flex;gap:6px;align-items:center;padding:10px 12px;background:#1a2036}
 .shot .bar i{flex:none;width:10px;height:10px;border-radius:50%;background:#3a4260}
 .shot .bar em{margin-inline-start:10px;font-style:normal;font-size:12px;color:var(--mute);direction:ltr;background:#0f1424;padding:2px 10px;border-radius:6px;flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.shot img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;transition:transform 1.2s ease}
+.shot img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;transition:transform 1.2s ease}
 .demo:hover .shot img{transform:scale(1.04)}
 .demo .body{padding:24px 26px 26px;display:flex;flex-direction:column;gap:12px;flex:1}
 .demo h3{margin:0;font-size:23px;display:flex;align-items:center;gap:12px}
@@ -195,7 +195,7 @@ footer a{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(2
 
 .js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
 .js .rv.on{opacity:1;transform:none}
-.in{animation:rise .9s cubic-bezier(.2,.8,.2,1) var(--d,0s) both}
+.intro{animation:rise .9s cubic-bezier(.2,.8,.2,1) var(--d,0s) both}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
 .demo.rv.on:hover{transform:translateY(-6px)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
@@ -220,14 +220,14 @@ footer a{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(2
 <header class="hero">
   <div class="wrap">
     <div>
-      <span class="pill in" style="--d:0s"><span class="pulse"></span>نموذجان يعملان الآن · جرّبهما بنفسك</span>
-      <h1 class="in" style="--d:.08s">بوتات محادثة <span class="gt">تفهم زبائنك</span><br>كما يتكلمون</h1>
-      <p class="lead in" style="--d:.16s">بوتات عربية لخدمة العملاء تفهم الفصحى واللهجة الأردنية، تستقبل الطلبات وتحسب الفاتورة وتحجز المواعيد على مدار الساعة، وتعمل مباشرة داخل المتصفح دون أي تكلفة تشغيل.</p>
-      <div class="cta in" style="--d:.24s">
+      <span class="pill intro" style="--d:0s"><span class="pulse"></span>نموذجان يعملان الآن · جرّبهما بنفسك</span>
+      <h1 class="intro" style="--d:.08s">بوتات محادثة <span class="gt">تفهم زبائنك</span><br>كما يتكلمون</h1>
+      <p class="lead intro" style="--d:.16s">بوتات عربية لخدمة العملاء تفهم الفصحى واللهجة الأردنية، تستقبل الطلبات وتحسب الفاتورة وتحجز المواعيد على مدار الساعة، وتعمل مباشرة داخل المتصفح دون أي تكلفة تشغيل.</p>
+      <div class="cta intro" style="--d:.24s">
         <a class="btn p" href="restaurant/">جرّب بوت المطعم<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></a>
         <a class="btn g" href="barber/">جرّب بوت الحجز</a>
       </div>
-      <div class="stats in" style="--d:.32s">
+      <div class="stats intro" style="--d:.32s">
         <div><b data-n="2">2</b><span>نموذج يعمل</span></div>
         <div><b>24/7</b><span>رد فوري</span></div>
         <div><b data-n="100" data-s="%">100%</b><span>داخل المتصفح</span></div>
@@ -235,7 +235,7 @@ footer a{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(2
       </div>
     </div>
 
-    <div class="stage in" style="--d:.2s" aria-label="عرض حي لمحادثة مع البوت">
+    <div class="stage intro" style="--d:.2s" aria-label="عرض حي لمحادثة مع البوت">
       <div class="tabs" role="tablist" aria-label="اختر النموذج">
         <button role="tab" aria-selected="true" data-i="0">مطعم</button>
         <button role="tab" aria-selected="false" data-i="1">صالون حلاقة</button>
@@ -377,7 +377,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
   if(e.target.id==="steps")e.target.style.setProperty("--fill","100%");
   e.target.querySelectorAll("[data-n]").forEach(count);io.unobserve(e.target)}),{threshold:.12});
 document.querySelectorAll(".rv").forEach(el=>io.observe(el));
-document.querySelectorAll(".in [data-n]").forEach(count);
+document.querySelectorAll(".intro [data-n]").forEach(count);
 function count(el){const n=+el.dataset.n,s=el.dataset.s||"",p=el.dataset.p||"";if(reduce||!n){el.textContent=p+n+s;return}let t0;
   const step=t=>{t0??=t;const k=Math.min((t-t0)/1100,1);el.textContent=p+Math.round(n*(1-Math.pow(1-k,3)))+s;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 document.getElementById("yr").textContent=Math.max(2026,new Date().getFullYear());
