@@ -82,7 +82,7 @@ h1{font-size:clamp(38px,6vw,68px);line-height:1.18;font-weight:700;margin:22px 0
 @media(max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .stage{position:relative;display:flex;flex-direction:column;align-items:center}
-.stage::before{content:"";position:absolute;top:12%;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 30%,#f5c76a55,transparent 52%),radial-gradient(circle at 72% 40%,#e2557a44,transparent 52%),radial-gradient(circle at 48% 76%,#3fd0c944,transparent 52%);will-change:transform;animation:spin 18s linear infinite}
+.stage::before{content:"";position:absolute;top:6%;width:96%;aspect-ratio:1;background:radial-gradient(30% 30% at 38% 36%,#f5c76a55,transparent),radial-gradient(30% 30% at 64% 44%,#e2557a44,transparent),radial-gradient(30% 30% at 48% 64%,#3fd0c944,transparent);will-change:transform;animation:spin 18s linear infinite}
 @keyframes spin{to{transform:rotate(1turn)}}
 .tabs{position:relative;display:flex;gap:6px;padding:5px;border-radius:99px;border:1px solid var(--line);background:rgba(8,11,22,.88);margin-bottom:18px}
 .tabs button{all:unset;cursor:pointer;padding:7px 18px;border-radius:99px;font-size:14px;color:var(--mute);transition:.25s}
