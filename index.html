@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<script>document.documentElement.classList.add("js")</script>
+<script>(function(d){var h=d.documentElement,f=d.fonts,done=function(){h.classList.remove("fl")};h.classList.add("js","fl");setTimeout(done,900);f&&f.addEventListener&&f.addEventListener("loadingdone",done)})(document)</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>بوتات محادثة عربية · Abood Dmour</title>
@@ -200,6 +200,7 @@ footer a{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(2
 .js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
 .js .rv.on{opacity:1;transform:none}
 .intro{animation:rise .9s cubic-bezier(.2,.8,.2,1) var(--d,0s) both}
+.fl .hero,.fl .marquee{visibility:hidden}.fl .intro{animation-play-state:paused}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
 .demo.rv.on:hover{transform:translateY(-6px)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
